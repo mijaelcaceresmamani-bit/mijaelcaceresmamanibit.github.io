@@ -1,0 +1,488 @@
+/* ========== VARIABLES GLOBALES ========== */
+:root {
+    --primary-1: #4158D0;
+    --primary-2: #C850C0;
+    --primary-3: #FFCC70;
+    --secondary-1: #0093E9;
+    --secondary-2: #80D0C7;
+    --dark: #1a1a2e;
+    --light: #f1f1f1;
+    --gray: #8d99ae;
+    --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 10px 25px rgba(0, 0, 0, 0.2);
+    --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.3);
+    --shadow-hover: 0 30px 60px rgba(0, 0, 0, 0.4);
+    --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+/* ========== RESET Y ESTILOS BASE ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--gradient-1);
+    position: relative;
+    transition: background 1s ease;
+}
+
+/* ========== CANVAS DE PARTÍCULAS ========== */
+#particlesCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ========== CONTENEDOR PRINCIPAL ========== */
+.container {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    perspective: 2000px;
+}
+
+/* ========== TARJETA PRINCIPAL ========== */
+.card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    padding: 50px 60px;
+    border-radius: 50px;
+    box-shadow: var(--shadow-lg);
+    max-width: 700px;
+    width: 100%;
+    text-align: center;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    animation: cardEntrance 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: all 0.5s ease;
+    transform-style: preserve-3d;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, 
+        #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, 
+        #ffeaa7, #dfe6e9, #b2bec3, #fab1a0);
+    background-size: 400% 400%;
+    border-radius: 52px;
+    z-index: -1;
+    animation: borderGlow 8s ease infinite;
+    opacity: 0.7;
+}
+
+.card::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    background: inherit;
+    filter: blur(30px);
+    opacity: 0.3;
+    z-index: -2;
+    border-radius: 60px;
+}
+
+@keyframes cardEntrance {
+    0% {
+        opacity: 0;
+        transform: translateY(200px) rotateX(-90deg) scale(0.5);
+    }
+    70% {
+        transform: translateY(-20px) rotateX(10deg) scale(1.02);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotateX(0) scale(1);
+    }
+}
+
+@keyframes borderGlow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* ========== TÍTULO ========== */
+.title {
+    font-size: 4rem;
+    font-weight: 900;
+    margin-bottom: 30px;
+    background-image: linear-gradient(135deg, #b6eaea, #764da2, #ffdba2, #ff6dbd);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: titleGradient 6s ease infinite, titleFloat 3s ease-in-out infinite;
+    letter-spacing: 2px;
+    position: relative;
+    display: inline-block;
+}
+
+@keyframes titleGradient {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes titleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* ========== PREGUNTA ========== */
+.question-container {
+    position: relative;
+    margin: 40px 0;
+}
+
+.question {
+    font-size: 2.8rem;
+    color: #2d3436;
+    font-weight: 700;
+    position: relative;
+    z-index: 2;
+    animation: questionPulse 2s ease-in-out infinite;
+}
+
+.question-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 110%;
+    height: 150%;
+    background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, transparent 70%);
+    filter: blur(30px);
+    opacity: 0.5;
+    animation: glowPulse 3s ease-in-out infinite;
+    z-index: 1;
+}
+
+@keyframes questionPulse {
+    0%, 100% { 
+        transform: scale(1); 
+        text-shadow: 0 0 10px rgba(102, 126, 234, 0.3); 
+    }
+    50% { 
+        transform: scale(1.02); 
+        text-shadow: 0 0 30px rgba(102, 126, 234, 0.6); 
+    }
+}
+
+@keyframes glowPulse {
+    0%, 100% { 
+        opacity: 0.3; 
+        filter: blur(20px); 
+    }
+    50% { 
+        opacity: 0.7; 
+        filter: blur(40px); 
+    }
+}
+
+/* ========== BOTONES ========== */
+.buttons-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 50px 0;
+    min-height: 140px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    position: relative;
+    border: none;
+    cursor: pointer;
+    font-size: 2.4rem;
+    font-weight: 800;
+    padding: 20px 50px;
+    border-radius: 70px;
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: var(--shadow-md);
+    min-width: 220px;
+    overflow: hidden;
+    letter-spacing: 1px;
+    z-index: 1;
+}
+
+.btn-text {
+    position: relative;
+    z-index: 3;
+    color: white;
+}
+
+.btn-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8), transparent);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+}
+
+.btn:hover .btn-glow {
+    opacity: 1;
+}
+
+/* Botón SÍ */
+.btn-yes {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-yes::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(transparent, rgba(255,255,255,0.4), transparent);
+    animation: rotate 4s linear infinite;
+    z-index: 1;
+}
+
+/* Botón NO */
+.btn-no {
+    background: linear-gradient(135deg, #4a5568, #2d3748);
+    border: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ========== MENSAJE DE ÉXITO ========== */
+.success-message {
+    display: none;
+    margin: 40px 0;
+    animation: messageEntrance 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.message-icon {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    animation: iconBounce 2s ease-in-out infinite;
+}
+
+.message-title {
+    font-size: 3.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #00b09b, #96c93d);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 15px;
+    animation: titlePop 2s ease-in-out infinite;
+}
+
+.message-subtitle {
+    font-size: 2rem;
+    color: #2d3436;
+    margin-bottom: 25px;
+    font-weight: 500;
+}
+
+.message-sparkles {
+    font-size: 3rem;
+    animation: sparklesRotate 4s linear infinite;
+}
+
+@keyframes messageEntrance {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(-180deg);
+    }
+    70% {
+        transform: scale(1.2) rotate(10deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+@keyframes iconBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes titlePop {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes sparklesRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ========== PIE DE PÁGINA ========== */
+.footer {
+    margin-top: 30px;
+    color: var(--gray);
+    font-size: 1.2rem;
+    font-weight: 500;
+    animation: footerFade 2s ease;
+}
+
+@keyframes footerFade {
+    from { 
+        opacity: 0; 
+        transform: translateY(20px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+/* ========== CONTENEDOR DE EFECTOS ========== */
+.effects-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+/* ========== CLASES PARA EFECTOS DINÁMICOS ========== */
+.effect-particle {
+    position: absolute;
+    pointer-events: none;
+    animation: particleFly 1s ease-out forwards;
+}
+
+@keyframes particleFly {
+    0% {
+        transform: scale(1) translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(0) translateY(-200px) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.effect-ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.5), transparent);
+    pointer-events: none;
+    animation: ripple 1s ease-out forwards;
+}
+
+@keyframes ripple {
+    0% {
+        width: 0;
+        height: 0;
+        opacity: 0.8;
+    }
+    100% {
+        width: 500px;
+        height: 500px;
+        opacity: 0;
+    }
+}
+
+.effect-confetti {
+    position: absolute;
+    pointer-events: none;
+    animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+.shake {
+    animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-10px); }
+    20%, 40%, 60%, 80% { transform: translateX(10px); }
+}
+
+/* ========== MEDIA QUERIES ========== */
+@media (max-width: 700px) {
+    .card {
+        padding: 30px 20px;
+    }
+    
+    .title {
+        font-size: 3rem;
+    }
+    
+    .question {
+        font-size: 2rem;
+    }
+    
+    .btn {
+        font-size: 1.8rem;
+        padding: 15px 30px;
+        min-width: 160px;
+    }
+    
+    .message-title {
+        font-size: 2.5rem;
+    }
+    
+    .message-subtitle {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 500px) {
+    .buttons-container {
+        gap: 20px;
+    }
+    
+    .btn {
+        font-size: 1.5rem;
+        padding: 12px 20px;
+        min-width: 130px;
+    }
+}

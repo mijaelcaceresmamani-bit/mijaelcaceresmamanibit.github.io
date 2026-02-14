@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿QUIERES SER MI SAN VALENTIN PLEBE?</title>
+    <style>
+        /* ========== VARIABLES ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ff8fa3;
+            --accent: #b23b5e;
+            --dark: #2b2d42;
+            --light: #f8f9fa;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ========== CORAZONES FLOTANTES ========== */
+        #hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            animation: floatHeart 3s ease-out forwards;
+            color: #ff4d6d;
+            filter: drop-shadow(0 0 10px rgba(255, 77, 109, 0.5));
+            z-index: 0;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) scale(0.5) rotate(0deg);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(50vh) scale(1.2) rotate(180deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-10vh) scale(0.8) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ========== TARJETA PRINCIPAL ========== */
+        .card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 3rem 4rem;
+            border-radius: 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            border: 3px solid white;
+            animation: cardAppear 1s ease;
+        }
+
+        @keyframes cardAppear {
+            0% { opacity: 0; transform: scale(0.8) translateY(50px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* ========== TÍTULO ========== */
+        h1 {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            text-shadow: 3px 3px 0 #ffe5e9;
+            animation: titleFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes titleFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* ========== PREGUNTA ========== */
+        .question {
+            font-size: 2.2rem;
+            color: var(--accent);
+            margin: 2rem 0;
+            font-weight: bold;
+            animation: questionPulse 2s infinite;
+        }
+
+        @keyframes questionPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        /* ========== BOTONES ========== */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2.5rem 0;
+            min-height: 120px;
+            align-items: center;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .btn {
+            border: none;
+            cursor: pointer;
+            font-size: 2rem;
+            font-weight: bold;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            min-width: 150px;
+            color: white;
+            position: relative;
+            overflow: visible;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ff4d6d, #ff8fa3);
+            border: 3px solid white;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1) translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 77, 109, 0.5);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #4a5568, #2d3748);
+            border: 3px solid white;
+            cursor: pointer;
+            transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: transform, left, top;
+            position: relative;
+        }
+
+        /* ========== MENSAJE FINAL ========== */
+        .success-message {
+            display: none;
+            margin: 2rem 0;
+            animation: messageAppear 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .message-main {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            animation: messageBounce 2s infinite;
+        }
+
+        .message-sub {
+            font-size: 1.8rem;
+            color: var(--accent);
+        }
+
+        @keyframes messageAppear {
+            0% { opacity: 0; transform: scale(0) rotate(-180deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0); }
+        }
+
+        @keyframes messageBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* ========== PIE DE PÁGINA ========== */
+        .footer {
+            margin-top: 2rem;
+            color: #a0a0a0;
+            font-size: 1rem;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 600px) {
+            .card { padding: 2rem 1.5rem; }
+            h1 { font-size: 2.5rem; }
+            .question { font-size: 1.8rem; }
+            .btn { font-size: 1.5rem; padding: 0.8rem 1.5rem; min-width: 120px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Contenedor de corazones -->
+    <div id="hearts-container"></div>
+
+    <!-- Tarjeta principal -->
+    <div class="card" id="card">
+        <h1>✨ Feliz Día ✨</h1>
+        
+        <p class="question" id="question">¿QUIERES SER MI SAN VALENTIN PLEBE?</p>
+        
+        <div class="buttons" id="buttons">
+            <button class="btn btn-yes" id="btnYes">¡SÍ!</button>
+            <button class="btn btn-no" id="btnNo">No</button>
+        </div>
+        
+        <div class="success-message" id="successMessage">
+            <div class="message-main">🎉 ¡YA LO SABÍA VOS SABES COMO ES TU TIGRE! 🎉</div>
+            <div class="message-sub">ACEPTASTE POR QUE SABIAS QUE FUI LO MEJOR QUE TE A PASADO JAJAJA </div>
+        </div>
+        
+        <div class="footer">Hecho con mucho cariño, como me Hicieron ami jajajaja </div>
+    </div>
+
+    <script>
+        // ========== OBTENER ELEMENTOS ==========
+        const btnYes = document.getElementById('btnYes');
+        const btnNo = document.getElementById('btnNo');
+        const successMessage = document.getElementById('successMessage');
+        const question = document.getElementById('question');
+        const buttons = document.getElementById('buttons');
+        const card = document.getElementById('card');
+        const heartsContainer = document.getElementById('hearts-container');
+
+        // ========== VARIABLES ==========
+        let yesScale = 1;
+        let noScale = 1;
+        let clickCount = 0;
+        let noButtonRect = btnNo.getBoundingClientRect();
+        let moveInterval;
+        let isMouseNear = false;
+
+        // Frases para el botón NO
+        const noPhrases = [
+            '¡No!','¡No quiero !', '¡Tampoco!', '¡Jamás!', '¡Nunca!',
+            '¡De una ves acepta Pendeja!', '¡Orale Cabron Aceota jajaja !', '¡Eres Muy Mala!', '¡Lo sabia Todas Mienten!',
+            '¡Muy rápido!', '¡Casi!', '¡Por poco!', '¡Uff!'
+        ];
+
+        // ========== FUNCIÓN PARA CREAR CORAZONES ==========
+        function createHearts(count = 15) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = '❤️';
+                    heart.style.left = `${Math.random() * 100}%`;
+                    heart.style.fontSize = `${Math.random() * 30 + 20}px`;
+                    heart.style.animationDuration = `${Math.random() * 2 + 2}s`;
+                    heart.style.animationDelay = `${Math.random() * 0.5}s`;
+                    heartsContainer.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 50);
+            }
+        }
+
+        // ========== FUNCIÓN PARA MOVER EL BOTÓN NO RÁPIDAMENTE ==========
+        function moveNoButton() {
+            if (!btnNo || btnNo.style.display === 'none' || successMessage.style.display === 'block') return;
+            
+            const maxX = window.innerWidth - btnNo.offsetWidth - 50;
+            const maxY = window.innerHeight - btnNo.offsetHeight - 50;
+            
+            // Posiciones aleatorias pero dentro de la pantalla
+            const randomX = Math.max(20, Math.min(maxX, Math.random() * window.innerWidth));
+            const randomY = Math.max(20, Math.min(maxY, Math.random() * window.innerHeight));
+            
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = `${randomX}px`;
+            btnNo.style.top = `${randomY}px`;
+            btnNo.style.transform = `scale(${noScale})`;
+            btnNo.style.zIndex = '1000';
+            
+            // Actualizar rectángulo
+            noButtonRect = btnNo.getBoundingClientRect();
+        }
+
+        // ========== DETECTAR SI EL MOUSE ESTÁ CERCA ==========
+        document.addEventListener('mousemove', (e) => {
+            if (clickCount > 0 && btnNo.style.display !== 'none' && successMessage.style.display !== 'block') {
+                const mouseX = e.clientX;
+                const mouseY = e.clientY;
+                
+                // Calcular distancia al botón NO
+                const btnX = noButtonRect.left + noButtonRect.width / 2;
+                const btnY = noButtonRect.top + noButtonRect.height / 2;
+                const distance = Math.sqrt(Math.pow(mouseX - btnX, 2) + Math.pow(mouseY - btnY, 2));
+                
+                // Si el mouse está cerca, el botón huye más rápido
+                if (distance < 300) {
+                    isMouseNear = true;
+                    if (!moveInterval) {
+                        moveInterval = setInterval(moveNoButton, 20); // ¡SÚPER RÁPIDO!
+                    }
+                } else {
+                    isMouseNear = false;
+                }
+            }
+        });
+
+        // ========== EVENTO BOTÓN SÍ ==========
+        btnYes.addEventListener('click', () => {
+            // Ocultar botones y pregunta
+            buttons.style.opacity = '0';
+            question.style.opacity = '0';
+            
+            setTimeout(() => {
+                buttons.style.display = 'none';
+                question.style.display = 'none';
+                
+                // Mostrar mensaje
+                successMessage.style.display = 'block';
+                
+                // ¡LLUVIA DE CORAZONES!
+                createHearts(50);
+                
+                // Seguir creando corazones cada 500ms por 5 segundos
+                let heartCount = 0;
+                const heartInterval = setInterval(() => {
+                    createHearts(15);
+                    heartCount++;
+                    if (heartCount > 10) clearInterval(heartInterval);
+                }, 500);
+                
+                // Cambiar título
+                document.querySelector('h1').textContent = '🎉 ¡TE AMO! 🎉';
+                
+                // Detener movimiento del botón NO
+                if (moveInterval) {
+                    clearInterval(moveInterval);
+                    moveInterval = null;
+                }
+                
+                // Ocultar botón NO si está visible
+                if (btnNo) {
+                    btnNo.style.display = 'none';
+                }
+                
+            }, 500);
+        });
+
+        // ========== EVENTO BOTÓN NO ==========
+        btnNo.addEventListener('click', (e) => {
+            e.stopPropagation();
+            clickCount++;
+            
+            // Escalar botones
+            noScale = Math.max(0.2, noScale - 0.15);
+            yesScale = Math.min(3, yesScale + 0.25);
+            
+            btnYes.style.transform = `scale(${yesScale})`;
+            btnNo.style.transform = `scale(${noScale})`;
+            
+            // Cambiar texto del botón NO
+            if (clickCount <= noPhrases.length) {
+                btnNo.textContent = noPhrases[clickCount - 1];
+            } else {
+                btnNo.textContent = '¡YA! 😅';
+            }
+            
+            // Si el botón NO es muy pequeño, forzar celebración
+            if (noScale <= 0.25) {
+                btnNo.style.display = 'none';
+                btnYes.click();
+                return;
+            }
+            
+            // Mover el botón inmediatamente al hacer click
+            moveNoButton();
+            
+            // Crear algunos corazones de "broma"
+            createHearts(5);
+        });
+
+        // ========== INICIALIZAR ==========
+        window.addEventListener('load', () => {
+            // Guardar posición inicial
+            noButtonRect = btnNo.getBoundingClientRect();
+            
+            // Crear algunos corazones de bienvenida
+            setTimeout(() => {
+                createHearts(10);
+            }, 500);
+        });
+
+        // ========== ACTUALIZAR RECTÁNGULO EN CADA MOVIMIENTO ==========
+        function updateButtonRect() {
+            if (btnNo && btnNo.style.display !== 'none') {
+                noButtonRect = btnNo.getBoundingClientRect();
+            }
+            requestAnimationFrame(updateButtonRect);
+        }
+        updateButtonRect();
+
+        // ========== LIMPIAR INTERVALO AL SALIR ==========
+        window.addEventListener('beforeunload', () => {
+            if (moveInterval) clearInterval(moveInterval);
+        });
+
+        // ========== PREVENIR SELECCIÓN ==========
+        document.addEventListener('selectstart', (e) => e.preventDefault());
+    </script>
+</body>
+</html>
